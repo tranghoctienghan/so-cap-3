@@ -164,31 +164,21 @@
     border-radius: 999px;
     transition: width 0.3s ease;
   }
-  .ov-note { margin: 8px 0 0; font-size: 13px; color: var(--muted); }
 
   .lesson-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr;
     gap: 14px;
   }
   .lesson-card {
     background: var(--card);
-    border: 1px solid var(--card-border);
+    border: 1.5px solid var(--card-border);
     border-radius: 16px;
     padding: 16px 18px;
     box-shadow: var(--shadow);
     display: flex;
     flex-direction: column;
     gap: 12px;
-  }
-  .lesson-card.is-live {
-    grid-column: 1 / -1;
-    border: 2px solid var(--primary-border);
-  }
-  .lesson-card.is-soon {
-    opacity: 0.7;
-    box-shadow: none;
-    background: var(--bg-subtle);
   }
   .lesson-num-row {
     display: flex;
@@ -207,20 +197,8 @@
     border: 1px solid var(--success-border);
     color: var(--success);
   }
-  .badge-soon {
-    display: inline-flex;
-    align-items: center;
-    padding: 2px 10px;
-    border-radius: 999px;
-    font-size: 12px;
-    font-weight: 600;
-    background: var(--card);
-    border: 1px solid var(--card-border);
-    color: var(--muted);
-  }
   .lesson-count { font-size: 12.5px; color: var(--muted); font-weight: 600; }
-  .lesson-title { margin: 0; font-size: 17px; font-weight: 800; color: var(--ink); }
-  .lesson-sub { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
+  .lesson-title { margin: 0; font-size: 16.5px; font-weight: 800; color: var(--ink); }
 
   .part-list {
     display: grid;
@@ -280,7 +258,6 @@
   @media (max-width: 720px) {
     .hub-header { position: relative; }
     .part-list { grid-template-columns: 1fr; }
-    .lesson-grid { grid-template-columns: 1fr; }
     .theme-btn { min-height: 44px; }
     .part-btn { min-height: 52px; }
   }
@@ -307,109 +284,235 @@
   </header>
 
   <main class="container">
-    <div class="overview-card"><div class="ov-row"><span class="ov-title">Kho học liệu đang được chuẩn bị</span><span class="ov-val">0/10 bài đã mở</span></div><p class="ov-note">Các bài tập Từ vựng, Ngữ pháp và Đọc hiểu (Bài 01 – Bài 10) sẽ được cập nhật lần lượt tại đây.</p></div>
-    <section class="lesson-grid" aria-label="Danh sách bài học">
-      <article class="lesson-card is-soon" aria-disabled="true">
-          <div class="lesson-head">
-            <div>
-              <div class="lesson-num-row">
-                <span class="badge-soon">Sắp cập nhật</span>
-              </div>
-              <h2 class="lesson-title">Bài 01</h2>
-              <p class="lesson-sub">Từ vựng · Ngữ pháp · Đọc hiểu</p>
+    <div class="overview-card">
+      <div class="ov-row">
+        <span class="ov-title">Tiến độ Sơ cấp 3 (Bài 06 – Bài 15 · 30 bài tập)</span>
+        <span class="ov-val" id="ovText">0 / 943 câu (0%)</span>
+      </div>
+      <div class="ov-track"><div class="ov-fill" id="ovFill"></div></div>
+    </div>
+    <section class="lesson-grid" aria-label="Danh sách bài học Sơ cấp 3">
+      <article class="lesson-card is-live">
+        <div class="lesson-head">
+          <div>
+            <div class="lesson-num-row">
+              <span class="badge-live">● Đang mở</span>
+              <span class="lesson-count">129 câu</span>
             </div>
+            <h2 class="lesson-title">Bài 06: 교통 (2) — Giao thông (2)</h2>
           </div>
-        </article><article class="lesson-card is-soon" aria-disabled="true">
-          <div class="lesson-head">
-            <div>
-              <div class="lesson-num-row">
-                <span class="badge-soon">Sắp cập nhật</span>
-              </div>
-              <h2 class="lesson-title">Bài 02</h2>
-              <p class="lesson-sub">Từ vựng · Ngữ pháp · Đọc hiểu</p>
+        </div>
+        <div class="part-list">
+          <a class="part-btn" href="./bai-06/tu-vung.html">
+            <span class="part-left"><span class="part-icon">📘</span><span class="part-title">Phần 1: Từ vựng</span></span>
+            <span class="part-prog" id="prog_sc3_06_tu-vung">0/23</span>
+          </a><a class="part-btn" href="./bai-06/ngu-phap.html">
+            <span class="part-left"><span class="part-icon">📝</span><span class="part-title">Phần 2: Ngữ pháp</span></span>
+            <span class="part-prog" id="prog_sc3_06_ngu-phap">0/70</span>
+          </a><a class="part-btn" href="./bai-06/tap-doc.html">
+            <span class="part-left"><span class="part-icon">📖</span><span class="part-title">Phần 3: Tập đọc</span></span>
+            <span class="part-prog" id="prog_sc3_06_tap-doc">0/36</span>
+          </a>
+        </div>
+      </article><article class="lesson-card is-live">
+        <div class="lesson-head">
+          <div>
+            <div class="lesson-num-row">
+              <span class="badge-live">● Đang mở</span>
+              <span class="lesson-count">89 câu</span>
             </div>
+            <h2 class="lesson-title">Bài 07: 전화 (2) — Điện thoại (2)</h2>
           </div>
-        </article><article class="lesson-card is-soon" aria-disabled="true">
-          <div class="lesson-head">
-            <div>
-              <div class="lesson-num-row">
-                <span class="badge-soon">Sắp cập nhật</span>
-              </div>
-              <h2 class="lesson-title">Bài 03</h2>
-              <p class="lesson-sub">Từ vựng · Ngữ pháp · Đọc hiểu</p>
+        </div>
+        <div class="part-list">
+          <a class="part-btn" href="./bai-07/tu-vung.html">
+            <span class="part-left"><span class="part-icon">📘</span><span class="part-title">Phần 1: Từ vựng</span></span>
+            <span class="part-prog" id="prog_sc3_07_tu-vung">0/13</span>
+          </a><a class="part-btn" href="./bai-07/ngu-phap.html">
+            <span class="part-left"><span class="part-icon">📝</span><span class="part-title">Phần 2: Ngữ pháp</span></span>
+            <span class="part-prog" id="prog_sc3_07_ngu-phap">0/60</span>
+          </a><a class="part-btn" href="./bai-07/tap-doc.html">
+            <span class="part-left"><span class="part-icon">📖</span><span class="part-title">Phần 3: Tập đọc</span></span>
+            <span class="part-prog" id="prog_sc3_07_tap-doc">0/16</span>
+          </a>
+        </div>
+      </article><article class="lesson-card is-live">
+        <div class="lesson-head">
+          <div>
+            <div class="lesson-num-row">
+              <span class="badge-live">● Đang mở</span>
+              <span class="lesson-count">73 câu</span>
             </div>
+            <h2 class="lesson-title">Bài 08: 영화 — Phim ảnh</h2>
           </div>
-        </article><article class="lesson-card is-soon" aria-disabled="true">
-          <div class="lesson-head">
-            <div>
-              <div class="lesson-num-row">
-                <span class="badge-soon">Sắp cập nhật</span>
-              </div>
-              <h2 class="lesson-title">Bài 04</h2>
-              <p class="lesson-sub">Từ vựng · Ngữ pháp · Đọc hiểu</p>
+        </div>
+        <div class="part-list">
+          <a class="part-btn" href="./bai-08/tu-vung.html">
+            <span class="part-left"><span class="part-icon">📘</span><span class="part-title">Phần 1: Từ vựng</span></span>
+            <span class="part-prog" id="prog_sc3_08_tu-vung">0/21</span>
+          </a><a class="part-btn" href="./bai-08/ngu-phap.html">
+            <span class="part-left"><span class="part-icon">📝</span><span class="part-title">Phần 2: Ngữ pháp</span></span>
+            <span class="part-prog" id="prog_sc3_08_ngu-phap">0/32</span>
+          </a><a class="part-btn" href="./bai-08/tap-doc.html">
+            <span class="part-left"><span class="part-icon">📖</span><span class="part-title">Phần 3: Tập đọc</span></span>
+            <span class="part-prog" id="prog_sc3_08_tap-doc">0/20</span>
+          </a>
+        </div>
+      </article><article class="lesson-card is-live">
+        <div class="lesson-head">
+          <div>
+            <div class="lesson-num-row">
+              <span class="badge-live">● Đang mở</span>
+              <span class="lesson-count">86 câu</span>
             </div>
+            <h2 class="lesson-title">Bài 09: 휴일 — Ngày nghỉ</h2>
           </div>
-        </article><article class="lesson-card is-soon" aria-disabled="true">
-          <div class="lesson-head">
-            <div>
-              <div class="lesson-num-row">
-                <span class="badge-soon">Sắp cập nhật</span>
-              </div>
-              <h2 class="lesson-title">Bài 05</h2>
-              <p class="lesson-sub">Từ vựng · Ngữ pháp · Đọc hiểu</p>
+        </div>
+        <div class="part-list">
+          <a class="part-btn" href="./bai-09/tu-vung.html">
+            <span class="part-left"><span class="part-icon">📘</span><span class="part-title">Phần 1: Từ vựng</span></span>
+            <span class="part-prog" id="prog_sc3_09_tu-vung">0/18</span>
+          </a><a class="part-btn" href="./bai-09/ngu-phap.html">
+            <span class="part-left"><span class="part-icon">📝</span><span class="part-title">Phần 2: Ngữ pháp</span></span>
+            <span class="part-prog" id="prog_sc3_09_ngu-phap">0/50</span>
+          </a><a class="part-btn" href="./bai-09/tap-doc.html">
+            <span class="part-left"><span class="part-icon">📖</span><span class="part-title">Phần 3: Tập đọc</span></span>
+            <span class="part-prog" id="prog_sc3_09_tap-doc">0/18</span>
+          </a>
+        </div>
+      </article><article class="lesson-card is-live">
+        <div class="lesson-head">
+          <div>
+            <div class="lesson-num-row">
+              <span class="badge-live">● Đang mở</span>
+              <span class="lesson-count">101 câu</span>
             </div>
+            <h2 class="lesson-title">Bài 10: 외모 — Ngoại hình</h2>
           </div>
-        </article><article class="lesson-card is-soon" aria-disabled="true">
-          <div class="lesson-head">
-            <div>
-              <div class="lesson-num-row">
-                <span class="badge-soon">Sắp cập nhật</span>
-              </div>
-              <h2 class="lesson-title">Bài 06</h2>
-              <p class="lesson-sub">Từ vựng · Ngữ pháp · Đọc hiểu</p>
+        </div>
+        <div class="part-list">
+          <a class="part-btn" href="./bai-10/tu-vung.html">
+            <span class="part-left"><span class="part-icon">📘</span><span class="part-title">Phần 1: Từ vựng</span></span>
+            <span class="part-prog" id="prog_sc3_10_tu-vung">0/17</span>
+          </a><a class="part-btn" href="./bai-10/ngu-phap.html">
+            <span class="part-left"><span class="part-icon">📝</span><span class="part-title">Phần 2: Ngữ pháp</span></span>
+            <span class="part-prog" id="prog_sc3_10_ngu-phap">0/66</span>
+          </a><a class="part-btn" href="./bai-10/tap-doc.html">
+            <span class="part-left"><span class="part-icon">📖</span><span class="part-title">Phần 3: Tập đọc</span></span>
+            <span class="part-prog" id="prog_sc3_10_tap-doc">0/18</span>
+          </a>
+        </div>
+      </article><article class="lesson-card is-live">
+        <div class="lesson-head">
+          <div>
+            <div class="lesson-num-row">
+              <span class="badge-live">● Đang mở</span>
+              <span class="lesson-count">108 câu</span>
             </div>
+            <h2 class="lesson-title">Bài 11: 여행 — Du lịch</h2>
           </div>
-        </article><article class="lesson-card is-soon" aria-disabled="true">
-          <div class="lesson-head">
-            <div>
-              <div class="lesson-num-row">
-                <span class="badge-soon">Sắp cập nhật</span>
-              </div>
-              <h2 class="lesson-title">Bài 07</h2>
-              <p class="lesson-sub">Từ vựng · Ngữ pháp · Đọc hiểu</p>
+        </div>
+        <div class="part-list">
+          <a class="part-btn" href="./bai-11/tu-vung.html">
+            <span class="part-left"><span class="part-icon">📘</span><span class="part-title">Phần 1: Từ vựng</span></span>
+            <span class="part-prog" id="prog_sc3_11_tu-vung">0/13</span>
+          </a><a class="part-btn" href="./bai-11/ngu-phap.html">
+            <span class="part-left"><span class="part-icon">📝</span><span class="part-title">Phần 2: Ngữ pháp</span></span>
+            <span class="part-prog" id="prog_sc3_11_ngu-phap">0/78</span>
+          </a><a class="part-btn" href="./bai-11/tap-doc.html">
+            <span class="part-left"><span class="part-icon">📖</span><span class="part-title">Phần 3: Tập đọc</span></span>
+            <span class="part-prog" id="prog_sc3_11_tap-doc">0/17</span>
+          </a>
+        </div>
+      </article><article class="lesson-card is-live">
+        <div class="lesson-head">
+          <div>
+            <div class="lesson-num-row">
+              <span class="badge-live">● Đang mở</span>
+              <span class="lesson-count">72 câu</span>
             </div>
+            <h2 class="lesson-title">Bài 12: 공공장소 — Nơi công cộng</h2>
           </div>
-        </article><article class="lesson-card is-soon" aria-disabled="true">
-          <div class="lesson-head">
-            <div>
-              <div class="lesson-num-row">
-                <span class="badge-soon">Sắp cập nhật</span>
-              </div>
-              <h2 class="lesson-title">Bài 08</h2>
-              <p class="lesson-sub">Từ vựng · Ngữ pháp · Đọc hiểu</p>
+        </div>
+        <div class="part-list">
+          <a class="part-btn" href="./bai-12/tu-vung.html">
+            <span class="part-left"><span class="part-icon">📘</span><span class="part-title">Phần 1: Từ vựng</span></span>
+            <span class="part-prog" id="prog_sc3_12_tu-vung">0/21</span>
+          </a><a class="part-btn" href="./bai-12/ngu-phap.html">
+            <span class="part-left"><span class="part-icon">📝</span><span class="part-title">Phần 2: Ngữ pháp</span></span>
+            <span class="part-prog" id="prog_sc3_12_ngu-phap">0/35</span>
+          </a><a class="part-btn" href="./bai-12/tap-doc.html">
+            <span class="part-left"><span class="part-icon">📖</span><span class="part-title">Phần 3: Tập đọc</span></span>
+            <span class="part-prog" id="prog_sc3_12_tap-doc">0/16</span>
+          </a>
+        </div>
+      </article><article class="lesson-card is-live">
+        <div class="lesson-head">
+          <div>
+            <div class="lesson-num-row">
+              <span class="badge-live">● Đang mở</span>
+              <span class="lesson-count">131 câu</span>
             </div>
+            <h2 class="lesson-title">Bài 13: 도시 — Thành phố</h2>
           </div>
-        </article><article class="lesson-card is-soon" aria-disabled="true">
-          <div class="lesson-head">
-            <div>
-              <div class="lesson-num-row">
-                <span class="badge-soon">Sắp cập nhật</span>
-              </div>
-              <h2 class="lesson-title">Bài 09</h2>
-              <p class="lesson-sub">Từ vựng · Ngữ pháp · Đọc hiểu</p>
+        </div>
+        <div class="part-list">
+          <a class="part-btn" href="./bai-13/tu-vung.html">
+            <span class="part-left"><span class="part-icon">📘</span><span class="part-title">Phần 1: Từ vựng</span></span>
+            <span class="part-prog" id="prog_sc3_13_tu-vung">0/22</span>
+          </a><a class="part-btn" href="./bai-13/ngu-phap.html">
+            <span class="part-left"><span class="part-icon">📝</span><span class="part-title">Phần 2: Ngữ pháp</span></span>
+            <span class="part-prog" id="prog_sc3_13_ngu-phap">0/90</span>
+          </a><a class="part-btn" href="./bai-13/tap-doc.html">
+            <span class="part-left"><span class="part-icon">📖</span><span class="part-title">Phần 3: Tập đọc</span></span>
+            <span class="part-prog" id="prog_sc3_13_tap-doc">0/19</span>
+          </a>
+        </div>
+      </article><article class="lesson-card is-live">
+        <div class="lesson-head">
+          <div>
+            <div class="lesson-num-row">
+              <span class="badge-live">● Đang mở</span>
+              <span class="lesson-count">65 câu</span>
             </div>
+            <h2 class="lesson-title">Bài 14: 계획 — Kế hoạch</h2>
           </div>
-        </article><article class="lesson-card is-soon" aria-disabled="true">
-          <div class="lesson-head">
-            <div>
-              <div class="lesson-num-row">
-                <span class="badge-soon">Sắp cập nhật</span>
-              </div>
-              <h2 class="lesson-title">Bài 10</h2>
-              <p class="lesson-sub">Từ vựng · Ngữ pháp · Đọc hiểu</p>
+        </div>
+        <div class="part-list">
+          <a class="part-btn" href="./bai-14/tu-vung.html">
+            <span class="part-left"><span class="part-icon">📘</span><span class="part-title">Phần 1: Từ vựng</span></span>
+            <span class="part-prog" id="prog_sc3_14_tu-vung">0/18</span>
+          </a><a class="part-btn" href="./bai-14/ngu-phap.html">
+            <span class="part-left"><span class="part-icon">📝</span><span class="part-title">Phần 2: Ngữ pháp</span></span>
+            <span class="part-prog" id="prog_sc3_14_ngu-phap">0/37</span>
+          </a><a class="part-btn" href="./bai-14/tap-doc.html">
+            <span class="part-left"><span class="part-icon">📖</span><span class="part-title">Phần 3: Tập đọc</span></span>
+            <span class="part-prog" id="prog_sc3_14_tap-doc">0/10</span>
+          </a>
+        </div>
+      </article><article class="lesson-card is-live">
+        <div class="lesson-head">
+          <div>
+            <div class="lesson-num-row">
+              <span class="badge-live">● Đang mở</span>
+              <span class="lesson-count">89 câu</span>
             </div>
+            <h2 class="lesson-title">Bài 15: 한국 생활 — Cuộc sống tại Hàn Quốc</h2>
           </div>
-        </article>
+        </div>
+        <div class="part-list">
+          <a class="part-btn" href="./bai-15/tu-vung.html">
+            <span class="part-left"><span class="part-icon">📘</span><span class="part-title">Phần 1: Từ vựng</span></span>
+            <span class="part-prog" id="prog_sc3_15_tu-vung">0/23</span>
+          </a><a class="part-btn" href="./bai-15/ngu-phap.html">
+            <span class="part-left"><span class="part-icon">📝</span><span class="part-title">Phần 2: Ngữ pháp</span></span>
+            <span class="part-prog" id="prog_sc3_15_ngu-phap">0/57</span>
+          </a><a class="part-btn" href="./bai-15/tap-doc.html">
+            <span class="part-left"><span class="part-icon">📖</span><span class="part-title">Phần 3: Tập đọc</span></span>
+            <span class="part-prog" id="prog_sc3_15_tap-doc">0/9</span>
+          </a>
+        </div>
+      </article>
     </section>
     <footer class="hub-footer">
       Tiến độ học tập được lưu tự động trên thiết bị này. Mở bài nào sẽ tự lưu để học offline.
@@ -417,7 +520,7 @@
   </main>
 
 <script>
-const TRACKED_PARTS = [];
+const TRACKED_PARTS = [{"key": "korean_sc3_bai_06_tuvung_v1", "total": 23, "id": "sc3_06_tu-vung"}, {"key": "korean_sc3_bai_06_nguphap_v1", "total": 70, "id": "sc3_06_ngu-phap"}, {"key": "korean_sc3_bai_06_tapdoc_v1", "total": 36, "id": "sc3_06_tap-doc"}, {"key": "korean_sc3_bai_07_tuvung_v1", "total": 13, "id": "sc3_07_tu-vung"}, {"key": "korean_sc3_bai_07_nguphap_v1", "total": 60, "id": "sc3_07_ngu-phap"}, {"key": "korean_sc3_bai_07_tapdoc_v1", "total": 16, "id": "sc3_07_tap-doc"}, {"key": "korean_sc3_bai_08_tuvung_v1", "total": 21, "id": "sc3_08_tu-vung"}, {"key": "korean_sc3_bai_08_nguphap_v1", "total": 32, "id": "sc3_08_ngu-phap"}, {"key": "korean_sc3_bai_08_tapdoc_v1", "total": 20, "id": "sc3_08_tap-doc"}, {"key": "korean_sc3_bai_09_tuvung_v1", "total": 18, "id": "sc3_09_tu-vung"}, {"key": "korean_sc3_bai_09_nguphap_v1", "total": 50, "id": "sc3_09_ngu-phap"}, {"key": "korean_sc3_bai_09_tapdoc_v1", "total": 18, "id": "sc3_09_tap-doc"}, {"key": "korean_sc3_bai_10_tuvung_v1", "total": 17, "id": "sc3_10_tu-vung"}, {"key": "korean_sc3_bai_10_nguphap_v1", "total": 66, "id": "sc3_10_ngu-phap"}, {"key": "korean_sc3_bai_10_tapdoc_v1", "total": 18, "id": "sc3_10_tap-doc"}, {"key": "korean_sc3_bai_11_tuvung_v1", "total": 13, "id": "sc3_11_tu-vung"}, {"key": "korean_sc3_bai_11_nguphap_v1", "total": 78, "id": "sc3_11_ngu-phap"}, {"key": "korean_sc3_bai_11_tapdoc_v1", "total": 17, "id": "sc3_11_tap-doc"}, {"key": "korean_sc3_bai_12_tuvung_v1", "total": 21, "id": "sc3_12_tu-vung"}, {"key": "korean_sc3_bai_12_nguphap_v1", "total": 35, "id": "sc3_12_ngu-phap"}, {"key": "korean_sc3_bai_12_tapdoc_v1", "total": 16, "id": "sc3_12_tap-doc"}, {"key": "korean_sc3_bai_13_tuvung_v1", "total": 22, "id": "sc3_13_tu-vung"}, {"key": "korean_sc3_bai_13_nguphap_v1", "total": 90, "id": "sc3_13_ngu-phap"}, {"key": "korean_sc3_bai_13_tapdoc_v1", "total": 19, "id": "sc3_13_tap-doc"}, {"key": "korean_sc3_bai_14_tuvung_v1", "total": 18, "id": "sc3_14_tu-vung"}, {"key": "korean_sc3_bai_14_nguphap_v1", "total": 37, "id": "sc3_14_ngu-phap"}, {"key": "korean_sc3_bai_14_tapdoc_v1", "total": 10, "id": "sc3_14_tap-doc"}, {"key": "korean_sc3_bai_15_tuvung_v1", "total": 23, "id": "sc3_15_tu-vung"}, {"key": "korean_sc3_bai_15_nguphap_v1", "total": 57, "id": "sc3_15_ngu-phap"}, {"key": "korean_sc3_bai_15_tapdoc_v1", "total": 9, "id": "sc3_15_tap-doc"}];
 const HUB_THEME_KEY = 'tranghoctienghan_hub_theme';
 
 function applyHubTheme(theme) {
@@ -430,7 +533,6 @@ function applyHubTheme(theme) {
 }
 
 function refreshProgress() {
-  if (!TRACKED_PARTS.length) return;
   let totalDone = 0;
   let totalAll = 0;
   TRACKED_PARTS.forEach(pt => {
